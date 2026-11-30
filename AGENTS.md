@@ -27,10 +27,10 @@ Guidelines and architecture invariants for coding agents developing **Forseti** 
 
 ## Canonical Build, Check, Test & Benchmark Commands
 
-Always pass the sibling collection flags when invoking `odin` (omit `-disallow-do` when resolving `xitdb` because `../xitdb/xitdb/lua.odin` uses `do`; scope vetting via `-vet-packages:...` to match [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+Always pass the sibling collection flags when invoking `odin` (omit `-disallow-do` when resolving `xitdb` because `deps/xitdb/xitdb/lua.odin` uses `do`; scope vetting via `-vet-packages:...` to match [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
 
 ```bash
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 ACTOR="-collection:actor=../sleipnir/actor"
 HUGI="-collection:hugi=../hugi/hugi -collection:obench=../hugi/deps/obench/obench"
 VET="-vet -vet-tabs -strict-style -warnings-as-errors"

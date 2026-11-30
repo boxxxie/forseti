@@ -29,7 +29,7 @@ _verify_example_dir :: proc(t: ^testing.T, rel_dir: string, expected_marker: str
 	}
 
 	check_cmd := make([dynamic]string, 0, 10, context.temp_allocator)
-	append(&check_cmd, "odin", "check", rel_dir, "-collection:xitdb=../xitdb/xitdb")
+	append(&check_cmd, "odin", "check", rel_dir, "-collection:xitdb=deps/xitdb/xitdb")
 	if needs_actor {
 		append(&check_cmd, "-collection:actor=../sleipnir/actor")
 	}
@@ -59,7 +59,7 @@ _verify_example_dir :: proc(t: ^testing.T, rel_dir: string, expected_marker: str
 	bin_path, _ := filepath.join({tmp_dir, bin_name}, context.temp_allocator)
 	out_flag := fmt.tprintf("-out:%s", bin_path)
 	build_cmd := make([dynamic]string, 0, 8, context.temp_allocator)
-	append(&build_cmd, "odin", "build", rel_dir, out_flag, "-collection:xitdb=../xitdb/xitdb")
+	append(&build_cmd, "odin", "build", rel_dir, out_flag, "-collection:xitdb=deps/xitdb/xitdb")
 	if needs_actor {
 		append(&build_cmd, "-collection:actor=../sleipnir/actor")
 	}

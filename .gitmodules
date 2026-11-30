@@ -1,0 +1,3 @@
+[submodule "deps/xitdb"]
+	path = deps/xitdb
+	url = https://github.com/boxxxie/odin-xitdb.git

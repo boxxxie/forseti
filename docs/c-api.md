@@ -17,10 +17,10 @@ Forseti exposes a stable, opaque-handle C99 binary interface in [`include/forset
 
 ## 1. Building `libforseti` Across Platforms
 
-Build the shared library from the repository root (requiring only Odin and `-collection:xitdb=../xitdb/xitdb`):
+Build the shared library from the repository root (requiring only Odin and `-collection:xitdb=deps/xitdb/xitdb`):
 
 ```bash
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 
 # Linux
 odin build capi -build-mode:shared $XITDB -out:libforseti.so

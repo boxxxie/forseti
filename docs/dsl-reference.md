@@ -486,10 +486,10 @@ query q() { ?_g := decide review(score: 5, active: false) }
 
 ## 8. Complete `cmd/forseti` CLI Reference
 
-Build or run the CLI from repo root with `-collection:xitdb=../xitdb/xitdb`:
+Build or run the CLI from repo root with `-collection:xitdb=deps/xitdb/xitdb`:
 
 ```bash
-odin run cmd/forseti -collection:xitdb=../xitdb/xitdb -- check --include shared policy.forseti
+odin run cmd/forseti -collection:xitdb=deps/xitdb/xitdb -- check --include shared policy.forseti
 ```
 
 | Command | Purpose | Key Options |

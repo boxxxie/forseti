@@ -267,7 +267,7 @@ driver_prepare_cli_binary :: proc(w: ^World) -> string {
 		"build",
 		"cmd/forseti",
 		out_flag,
-		"-collection:xitdb=../xitdb/xitdb",
+		"-collection:xitdb=deps/xitdb/xitdb",
 	}
 	state, stdout, stderr, exec_err := os.process_exec(os.Process_Desc{command = cmd}, context.temp_allocator)
 	if exec_err != nil {

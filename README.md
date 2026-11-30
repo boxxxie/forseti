@@ -75,7 +75,7 @@ cd forseti
 Run your first verified decision table, cascading JTMS example, or CLI check in seconds:
 
 ```bash
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 
 # 1. Verified decision tables (lazy cost skipping, Collect_Sum, Merge) + Tier 3 AOT codegen
 odin run examples/01_decision_tables $XITDB
@@ -459,10 +459,10 @@ Measured in the **`v0.1.0` Release Snapshot** (`434960b`, `253` benchmarks acros
 
 ## CLI & Editor Tooling
 
-Run `cmd/forseti` directly with Odin (requires only `-collection:xitdb=../xitdb/xitdb`) or build a binary (`odin build cmd/forseti -out:forseti -collection:xitdb=../xitdb/xitdb`):
+Run `cmd/forseti` directly with Odin (requires only `-collection:xitdb=deps/xitdb/xitdb`) or build a binary (`odin build cmd/forseti -out:forseti -collection:xitdb=deps/xitdb/xitdb`):
 
 ```bash
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 
 # 1. Compile, resolve imports, lint, verify decision tables, and check canonical formatting
 odin run cmd/forseti $XITDB -- check --include shared --warnings-as-errors policy.forseti
@@ -516,14 +516,14 @@ Every example compiles cleanly under strict `-vet -strict-style -warnings-as-err
 
 | Example | What It Demonstrates | Run Command |
 | :--- | :--- | :--- |
-| [`01_decision_tables`](examples/01_decision_tables/main.odin) | `First` lazy cost-skipping, `Collect_Sum`, `Merge`, and Tier 3 AOT codegen | `odin run examples/01_decision_tables -collection:xitdb=../xitdb/xitdb` |
-| [`02_mdm_xitdb_pipeline`](examples/02_mdm_xitdb_pipeline/main.odin) | `xitdb` v2 disk store, `Delta_Syncer`, atomic `.decisions` & `.__tx` commit | `odin run examples/02_mdm_xitdb_pipeline -collection:xitdb=../xitdb/xitdb` |
-| [`03_jtms_steward_overrides`](examples/03_jtms_steward_overrides/main.odin) | Diamond support survival, cascading retractions, and `assert!` audit logs | `odin run examples/03_jtms_steward_overrides -collection:xitdb=../xitdb/xitdb` |
-| [`04_cyclic_hierarchies`](examples/04_cyclic_hierarchies/main.odin) | Tarjan-stratified cyclic recursion, `explain`, and cycle-break retraction | `odin run examples/04_cyclic_hierarchies -collection:xitdb=../xitdb/xitdb` |
-| [`05_accumulators_and_effects`](examples/05_accumulators_and_effects/main.odin) | Tied-minimum retractable accumulators & 3-phase `core:thread` async effects | `odin run examples/05_accumulators_and_effects -collection:xitdb=../xitdb/xitdb` |
-| [`06_internal_odin_dsl_and_aot`](examples/06_internal_odin_dsl_and_aot/main.odin) | Tier 2 `Ir_Builder` internal Odin DSL & Tier 3 AOT Odin output | `odin run examples/06_internal_odin_dsl_and_aot -collection:xitdb=../xitdb/xitdb` |
-| [`07_telemetry_and_diff_replay`](examples/07_telemetry_and_diff_replay/main.odin) | Telemetry `JSONL` / Chrome Trace, `Core_Overlay` `diff_replay`, Mermaid export | `odin run examples/07_telemetry_and_diff_replay -collection:xitdb=../xitdb/xitdb` |
-| [`08_sleipnir_actor_runtime`](examples/08_sleipnir_actor_runtime/main.odin) | Sleipnir `Session_Actor`, `Xitdb_Commit_Actor`, `Partitioned_Supervisor`, hot-reload & parallel `diff_replay` | `odin run examples/08_sleipnir_actor_runtime -collection:xitdb=../xitdb/xitdb -collection:actor=../sleipnir/actor` |
+| [`01_decision_tables`](examples/01_decision_tables/main.odin) | `First` lazy cost-skipping, `Collect_Sum`, `Merge`, and Tier 3 AOT codegen | `odin run examples/01_decision_tables -collection:xitdb=deps/xitdb/xitdb` |
+| [`02_mdm_xitdb_pipeline`](examples/02_mdm_xitdb_pipeline/main.odin) | `xitdb` v2 disk store, `Delta_Syncer`, atomic `.decisions` & `.__tx` commit | `odin run examples/02_mdm_xitdb_pipeline -collection:xitdb=deps/xitdb/xitdb` |
+| [`03_jtms_steward_overrides`](examples/03_jtms_steward_overrides/main.odin) | Diamond support survival, cascading retractions, and `assert!` audit logs | `odin run examples/03_jtms_steward_overrides -collection:xitdb=deps/xitdb/xitdb` |
+| [`04_cyclic_hierarchies`](examples/04_cyclic_hierarchies/main.odin) | Tarjan-stratified cyclic recursion, `explain`, and cycle-break retraction | `odin run examples/04_cyclic_hierarchies -collection:xitdb=deps/xitdb/xitdb` |
+| [`05_accumulators_and_effects`](examples/05_accumulators_and_effects/main.odin) | Tied-minimum retractable accumulators & 3-phase `core:thread` async effects | `odin run examples/05_accumulators_and_effects -collection:xitdb=deps/xitdb/xitdb` |
+| [`06_internal_odin_dsl_and_aot`](examples/06_internal_odin_dsl_and_aot/main.odin) | Tier 2 `Ir_Builder` internal Odin DSL & Tier 3 AOT Odin output | `odin run examples/06_internal_odin_dsl_and_aot -collection:xitdb=deps/xitdb/xitdb` |
+| [`07_telemetry_and_diff_replay`](examples/07_telemetry_and_diff_replay/main.odin) | Telemetry `JSONL` / Chrome Trace, `Core_Overlay` `diff_replay`, Mermaid export | `odin run examples/07_telemetry_and_diff_replay -collection:xitdb=deps/xitdb/xitdb` |
+| [`08_sleipnir_actor_runtime`](examples/08_sleipnir_actor_runtime/main.odin) | Sleipnir `Session_Actor`, `Xitdb_Commit_Actor`, `Partitioned_Supervisor`, hot-reload & parallel `diff_replay` | `odin run examples/08_sleipnir_actor_runtime -collection:xitdb=deps/xitdb/xitdb -collection:actor=../sleipnir/actor` |
 
 ---
 
@@ -547,7 +547,7 @@ Every example compiles cleanly under strict `-vet -strict-style -warnings-as-err
 Every package and test suite runs under strict compiler vetting and `-define:ODIN_TEST_FAIL_ON_BAD_MEMORY=true` (matching [`.github/workflows/ci.yml`](.github/workflows/ci.yml); `-vet-packages:...` scopes vetting to Forseti packages so sibling deps compile cleanly):
 
 ```bash
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 ACTOR="-collection:actor=../sleipnir/actor"
 HUGI="-collection:hugi=../hugi/hugi -collection:obench=../hugi/deps/obench/obench"
 VET="-vet -vet-tabs -strict-style -warnings-as-errors"

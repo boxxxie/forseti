@@ -39,7 +39,7 @@ test_capi_smoke :: proc(t: ^testing.T) {
 		"build",
 		"capi",
 		"-build-mode:shared",
-		"-collection:xitdb=../xitdb/xitdb",
+		"-collection:xitdb=deps/xitdb/xitdb",
 		"-vet",
 		"-vet-tabs",
 		"-strict-style",
