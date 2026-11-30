@@ -194,7 +194,7 @@ Recorded on idle hardware (`geomean: 20.12 us`, `11,989` samples) after flatteni
 
 ```bash
 # 1. Full leak-checked ATDD + Unit specs and ASan checks
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 ACTOR="-collection:actor=../sleipnir/actor"
 HUGI="-collection:hugi=../hugi/hugi -collection:obench=../hugi/deps/obench/obench"
 VET="-vet -vet-tabs -strict-style -warnings-as-errors"

@@ -15,8 +15,8 @@ Forseti ships first-class tooling for `.forseti` policy authoring across editors
 ## 1. Building the CLI & LSP Binaries
 
 ```bash
-odin build cmd/forseti -out:forseti -collection:xitdb=../xitdb/xitdb
-odin build cmd/forseti-lsp -out:forseti-lsp -collection:xitdb=../xitdb/xitdb
+odin build cmd/forseti -out:forseti -collection:xitdb=deps/xitdb/xitdb
+odin build cmd/forseti-lsp -out:forseti-lsp -collection:xitdb=deps/xitdb/xitdb
 ```
 
 Verify formatting in CI:

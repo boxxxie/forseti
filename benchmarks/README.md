@@ -55,7 +55,7 @@ hugi run --runs 1 --warmup 1
 odin run benchmarks/render -collection:temple=../temple
 
 # 4. Run the standalone 10..1,000,000 rule telemetry sweep
-XITDB="-collection:xitdb=../xitdb/xitdb"
+XITDB="-collection:xitdb=deps/xitdb/xitdb"
 ACTOR="-collection:actor=../sleipnir/actor"
 HUGI="-collection:hugi=../hugi/hugi -collection:obench=../hugi/deps/obench/obench"
 odin build benchmarks -out:/tmp/forseti_bench -o:speed -microarch:native $XITDB $ACTOR $HUGI
