@@ -918,7 +918,6 @@ build_compiled_query :: proc(
 		}
 	}
 
-	_ = slice.sort_by_cmp
 	vnames := make([]String_Id, next_var, ctx.alloc)
 	for k, slot in bound_vars^ {
 		if int(slot) < len(vnames) {

@@ -88,9 +88,9 @@ _analyze_doc :: proc(doc: ^Lsp_Doc, alloc: mem.Allocator) -> mem.Allocator_Error
 		strat, s_err := forseti.stratify_ir(&ir, &dlist, nil, alloc)
 		defer forseti.stratification_plan_destroy(&strat)
 		if s_err == nil {
-			doc.index = build_doc_index(doc.text, doc.line_starts[:], &ir, &strat)
+			build_doc_index(&doc.index, doc.text, doc.line_starts[:], &ir, &strat)
 		} else {
-			doc.index = build_doc_index(doc.text, doc.line_starts[:], &ir, nil)
+			build_doc_index(&doc.index, doc.text, doc.line_starts[:], &ir, nil)
 		}
 	} else {
 		// Drop stale span/symbol locations on syntax errors while keeping cached schemas/tables/vars for completion.

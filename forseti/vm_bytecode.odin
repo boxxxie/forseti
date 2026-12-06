@@ -677,6 +677,7 @@ vm_compile_expr_to_scratch :: proc(
 	}
 	sub_alloc := c.scratch_alloc if c.scratch_alloc.procedure != nil else context.temp_allocator
 	_vm_compiler_reset_for_compile(c, env, sub_alloc)
+	defer c.env = nil
 	defer if err != .None {
 		_vm_compiler_free_scratch_subs(c)
 	}
@@ -892,6 +893,7 @@ vm_compile_field_residual_to_scratch :: proc(
 	}
 	sub_alloc := c.scratch_alloc if c.scratch_alloc.procedure != nil else context.temp_allocator
 	_vm_compiler_reset_for_compile(c, env, sub_alloc)
+	defer c.env = nil
 	defer if err != .None {
 		_vm_compiler_free_scratch_subs(c)
 	}
@@ -961,6 +963,7 @@ vm_compile_decide_to_scratch :: proc(
 	}
 	sub_alloc := c.scratch_alloc if c.scratch_alloc.procedure != nil else context.temp_allocator
 	_vm_compiler_reset_for_compile(c, env, sub_alloc)
+	defer c.env = nil
 	defer if err != .None {
 		_vm_compiler_free_scratch_subs(c)
 	}

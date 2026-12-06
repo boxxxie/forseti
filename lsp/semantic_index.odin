@@ -416,13 +416,18 @@ _walk_clauses_index :: proc(
 }
 
 build_doc_index :: proc(
+	idx: ^Lsp_Doc_Index,
 	src: string,
 	line_starts: []u32,
 	ir: ^forseti.Rulebase_IR,
 	strat: ^forseti.Stratification_Plan,
-) -> (idx: Lsp_Doc_Index) {
+) {
+	if idx == nil {
+		return
+	}
+	idx^ = {}
 	if vmem.arena_init_growing(&idx.arena) != nil {
-		return idx
+		return
 	}
 	a := vmem.arena_allocator(&idx.arena)
 	idx.symbols = make([dynamic]Lsp_Symbol, 0, 16, a)
@@ -438,7 +443,7 @@ build_doc_index :: proc(
 	idx.var_completions = make(map[string]Lsp_Var_Completion, 8, a)
 
 	if ir == nil {
-		return idx
+		return
 	}
 
 	schema_map := make(map[string]int, len(ir.schemas) + 4, a)
@@ -614,7 +619,6 @@ build_doc_index :: proc(
 		}
 		_walk_clauses_index(src, ir, q.when_clauses, &binding_map, &table_map, binding_hovers, table_hovers, &vars, &idx.entries, &idx.var_completions, a)
 	}
-	return idx
 }
 
 index_lookup_at :: proc(idx: ^Lsp_Doc_Index, byte_off: u32) -> (entry: Lsp_Def_Entry, ok: bool) {

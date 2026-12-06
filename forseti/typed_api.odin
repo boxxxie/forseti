@@ -61,13 +61,13 @@ _read_struct_field_value :: proc(
 
 	base := runtime.type_info_base(ti)
 	#partial switch v in base.variant {
-	case runtime.Type_Info_Boolean:
+	case ^runtime.Type_Info_Boolean:
 		if expected_kind != .Bool && expected_kind != .Unknown {
 			return nil, .Type_Mismatch
 		}
 		return (^bool)(ptr)^, .None
 
-	case runtime.Type_Info_Integer:
+	case ^runtime.Type_Info_Integer:
 		if v.signed {
 			iv: i64
 			switch base.size {
@@ -124,7 +124,7 @@ _read_struct_field_value :: proc(
 			}
 		}
 
-	case runtime.Type_Info_Float:
+	case ^runtime.Type_Info_Float:
 		if expected_kind != .F64 && expected_kind != .Unknown {
 			return nil, .Type_Mismatch
 		}
@@ -136,7 +136,7 @@ _read_struct_field_value :: proc(
 		}
 		return nil, .Type_Mismatch
 
-	case runtime.Type_Info_String:
+	case ^runtime.Type_Info_String:
 		if v.is_cstring {
 			return nil, .Type_Mismatch
 		}
@@ -196,7 +196,7 @@ _write_struct_field_value :: proc(
 
 	base := runtime.type_info_base(ti)
 	#partial switch v in base.variant {
-	case runtime.Type_Info_Boolean:
+	case ^runtime.Type_Info_Boolean:
 		b, ok := val.(bool)
 		if !ok {
 			return .Type_Mismatch
@@ -204,7 +204,7 @@ _write_struct_field_value :: proc(
 		(^bool)(ptr)^ = b
 		return .None
 
-	case runtime.Type_Info_Integer:
+	case ^runtime.Type_Info_Integer:
 		iv, ok := value_to_i64(val)
 		if !ok {
 			if eid, eok := val.(Entity_Id); eok && !v.signed && base.size == 8 {
@@ -264,7 +264,7 @@ _write_struct_field_value :: proc(
 		}
 		return .Type_Mismatch
 
-	case runtime.Type_Info_Float:
+	case ^runtime.Type_Info_Float:
 		fv, ok := value_to_f64(val)
 		if !ok {
 			return .Type_Mismatch
@@ -279,7 +279,7 @@ _write_struct_field_value :: proc(
 		}
 		return .Type_Mismatch
 
-	case runtime.Type_Info_String:
+	case ^runtime.Type_Info_String:
 		if v.is_cstring {
 			return .Type_Mismatch
 		}

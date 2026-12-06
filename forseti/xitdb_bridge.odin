@@ -226,8 +226,8 @@ store_bridge_compact :: proc(b: ^Store_Bridge) -> Store_Error {
 
 	old_core := b.owned_core
 	b.owned_core = new_core
+	new_db.core = &b.owned_core
 	b.owned_db = new_db
-	b.owned_db.core = &b.owned_core
 	b.db = &b.owned_db
 	_ = xitdb.core_destroy(&old_core)
 	return nil
